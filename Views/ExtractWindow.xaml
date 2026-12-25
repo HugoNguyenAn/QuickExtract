@@ -46,6 +46,7 @@
                        Source="pack://application:,,,/Assets/QuickExtract.ico"
                        Width="16"
                        Height="16"
+                       RenderOptions.BitmapScalingMode="HighQuality"
                        VerticalAlignment="Center"
                        Margin="0,0,8,0" />
 

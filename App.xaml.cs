@@ -9,7 +9,7 @@ namespace QuickExtract;
 
 public partial class App : Application
 {
-    public const string AppVersion = "1.0.2";
+    public const string AppVersion = "1.0.3";
 
     protected override void OnStartup(StartupEventArgs e)
     {

@@ -29,6 +29,11 @@ public partial class ControlWindow : Window
         ShellIntegration.CenterWindowOnCursorMonitor(this);
     }
 
+    private void Window_Activated(object? sender, EventArgs e)
+    {
+        RefreshStatus();
+    }
+
     private void RefreshStatus()
     {
         var status = RegistryManager.GetStatus();
@@ -42,6 +47,7 @@ public partial class ControlWindow : Window
             StatusDetail.Text = $"Đã là app mặc định cho {handledCount}/{status.Extensions.Count} định dạng (gồm .rar, .zip, .7z). Lưu bằng chuẩn Windows 11 Default Apps nên không bao giờ mất khi restart.";
             ToggleInstallButton.Content = "Gỡ đăng ký";
             ToggleInstallButton.Style = (Style)FindResource("SecondaryButtonStyle");
+            DefaultAppsButton.Style = (Style)FindResource("SecondaryButtonStyle");
         }
         else if (_isInstalled)
         {
@@ -50,6 +56,7 @@ public partial class ControlWindow : Window
             StatusDetail.Text = $"Đang xử lý {handledCount}/{status.Extensions.Count} định dạng. Bấm \"Mặc định Windows…\" để đặt QuickExtract cho .rar / .zip / .7z.";
             ToggleInstallButton.Content = "Gỡ đăng ký";
             ToggleInstallButton.Style = (Style)FindResource("SecondaryButtonStyle");
+            DefaultAppsButton.Style = (Style)FindResource("AccentButtonStyle");
         }
         else
         {
@@ -58,6 +65,7 @@ public partial class ControlWindow : Window
             StatusDetail.Text = "Bấm Đăng ký để QuickExtract xuất hiện trong Cài đặt Mặc định Windows.";
             ToggleInstallButton.Content = "Đăng ký";
             ToggleInstallButton.Style = (Style)FindResource("AccentButtonStyle");
+            DefaultAppsButton.Style = (Style)FindResource("SecondaryButtonStyle");
         }
 
         var engines = new List<string>();

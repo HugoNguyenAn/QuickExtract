@@ -200,37 +200,6 @@ To publish a compact single-file executable (framework-dependent, win-x64):
 dotnet publish QuickExtract.csproj -c Release -r win-x64 --no-self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=false -o dist\QuickExtract-v1.0.3-win-x64
 ```
 
-### Project Structure
-
-```text
-QuickExtract/
-├── .github/workflows/build.yml   # Automated CI build & verification
-├── Assets/
-│   ├── QuickExtract.ico          # Multi-resolution Windows app icon
-│   └── QuickExtract.png          # README logo preview
-├── extras/
-│   ├── winrar_doubleclick_extract.reg  # Zero-install WinRAR HKCU double-click extract tweak
-│   └── winrar_doubleclick_undo.reg     # Restore default WinRAR double-click behavior
-├── Models/
-│   ├── AppSettings.cs            # Local JSON preferences
-│   └── ArchiveInfo.cs            # Archive metadata & base-name logic
-├── Services/
-│   ├── ArchiveService.cs         # UnRAR / NanaZipC / 7-Zip engine runner & parser
-│   ├── RegistryManager.cs        # Windows 11 Default Apps registration & backup
-│   ├── ShellIntegration.cs       # Explorer launch & multi-monitor DPI centering
-│   └── ThemeHelper.cs            # Mica backdrop, Dark/Light & accent color sync
-├── Views/
-│   ├── ControlWindow.xaml(.cs)   # Status, Default Apps & engine diagnostics panel
-│   └── ExtractWindow.xaml(.cs)   # Double-click quick extraction popup
-├── App.xaml(.cs)                 # Entry point, CLI flags & resource dictionary
-├── app.manifest                  # Per-Monitor V2 DPI & long-path manifest
-├── QuickExtract.csproj           # .NET 10 WPF project definition
-├── NativeMethods.txt             # CsWin32 source-generator config
-├── CHANGELOG.md                  # Release history
-├── LICENSE                       # MIT License
-├── SECURITY.md                   # Privacy & verification policy
-└── verify.ps1                    # Automated version, privacy & build check
-```
 
 ---
 

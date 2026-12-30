@@ -19,6 +19,7 @@
   <a href="#quick-install-for-users"><strong>Install Guide</strong></a> ·
   <a href="#features"><strong>Features</strong></a> ·
   <a href="#supported-formats"><strong>Formats</strong></a> ·
+  <a href="#alternative-zero-install-winrar-registry-tweak"><strong>WinRAR .reg Tweak</strong></a> ·
   <a href="#build-from-source"><strong>Build from Source</strong></a> ·
   <a href="#tiếng-việt"><strong>Tiếng Việt</strong></a>
 </p>
@@ -120,6 +121,54 @@ winget install --id M2Team.NanaZip -e
 
 ---
 
+## Alternative: Zero-Install WinRAR Registry Tweak (`.reg`)
+
+If you already use **WinRAR** (installed at `C:\Program Files\WinRAR\WinRAR.exe`) and want instant double-click extraction **without installing any app or `.NET` runtime**, this repository also includes a tiny per-user registry tweak:
+
+- **Apply:** [`extras/winrar_doubleclick_extract.reg`](extras/winrar_doubleclick_extract.reg)
+- **Undo / Restore default:** [`extras/winrar_doubleclick_undo.reg`](extras/winrar_doubleclick_undo.reg)
+
+### What it does
+Overrides only your current user (`HKEY_CURRENT_USER`) open command for `.rar` and `.zip` associated with WinRAR:
+
+```reg
+[HKEY_CURRENT_USER\Software\Classes\WinRAR.ZIP\shell\open\command]
+@="\"C:\\Program Files\\WinRAR\\WinRAR.exe\" x -ad \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\WinRAR\shell\open\command]
+@="\"C:\\Program Files\\WinRAR\\WinRAR.exe\" x -ad \"%1\""
+```
+
+- `x` — Extract with full directory structure preserved.
+- `-ad` — Automatically append the archive name to the destination path (creates a clean subfolder instead of dumping files loose).
+- `"%1"` — Passes the double-clicked archive path safely (supports spaces & Unicode paths).
+- Uses `HKCU` only — **no administrator rights required** and **never modifies system-wide `HKLM` settings**.
+
+### How to use
+1. Download [`winrar_doubleclick_extract.reg`](https://github.com/HugoNguyenAn/QuickExtract/releases/download/v1.0.3/winrar_doubleclick_extract.reg) (or from [`extras/`](extras/winrar_doubleclick_extract.reg)).
+2. Double-click `winrar_doubleclick_extract.reg` → click **Yes** → **OK**.
+3. Double-clicking any `.rar` or `.zip` file owned by WinRAR now extracts immediately into its own subfolder.
+
+### How to undo
+Double-click [`extras/winrar_doubleclick_undo.reg`](extras/winrar_doubleclick_undo.reg) → **Yes** → **OK**. It deletes the two `HKCU` override keys so Windows falls back cleanly to WinRAR's default GUI-open behavior.
+
+### QuickExtract App vs WinRAR `.reg` Tweak
+
+| Feature | QuickExtract App (`v1.0.3`) | WinRAR `.reg` Tweak |
+| --- | --- | --- |
+| Requires `.NET 10 Runtime` | Yes (x64 Desktop Runtime) | **No** (0 KB app, WinRAR only) |
+| Requires WinRAR installed | No (works with NanaZip, 7-Zip, or WinRAR) | Yes (`C:\Program Files\WinRAR\WinRAR.exe`) |
+| Supported formats | 14 formats (`.rar`, `.zip`, `.7z`, `.tar`, `.gz`, `.bz2`, `.xz`, ...) | `.rar`, `.zip` (WinRAR ProgIDs) |
+| Smart single-root folder detection (avoids `Folder\Folder`) | **Yes** | No (always creates subfolder via `-ad`) |
+| Auto-rename collision (`Name (2)`) | **Yes** | No (WinRAR overwrite prompt) |
+| Fluent Mica popup & auto-open Explorer | **Yes** | Uses WinRAR's progress dialog |
+| Inline password error feedback | **Yes** | Uses WinRAR's password dialog |
+| Undo / restore | Click **Gỡ đăng ký** | Double-click `winrar_doubleclick_undo.reg` |
+
+> **Tip:** If your WinRAR is installed in `C:\Program Files (x86)\WinRAR\WinRAR.exe`, open the `.reg` file in Notepad and adjust the path before importing.
+
+---
+
 ## Data Storage & Clean Uninstall
 
 All user data stays strictly on your PC under `%LOCALAPPDATA%\QuickExtract\`:
@@ -159,6 +208,9 @@ QuickExtract/
 ├── Assets/
 │   ├── QuickExtract.ico          # Multi-resolution Windows app icon
 │   └── QuickExtract.png          # README logo preview
+├── extras/
+│   ├── winrar_doubleclick_extract.reg  # Zero-install WinRAR HKCU double-click extract tweak
+│   └── winrar_doubleclick_undo.reg     # Restore default WinRAR double-click behavior
 ├── Models/
 │   ├── AppSettings.cs            # Local JSON preferences
 │   └── ArchiveInfo.cs            # Archive metadata & base-name logic
@@ -206,6 +258,14 @@ QuickExtract/
 - **Tự mở thư mục trong File Explorer** ngay sau khi giải nén xong.
 - **Đồng bộ Dark/Light, màu Accent Windows, nét căng trên màn hình HiDPI**.
 - **Gỡ sạch bất cứ lúc nào**: Bấm **`Gỡ đăng ký`** trong app (tự khôi phục registry cũ từ `backup-reg.json`).
+
+### Lựa chọn phụ siêu nhẹ (không cần cài app): File `.reg` cho WinRAR
+
+Nếu máy sếp/bạn đã cài sẵn **WinRAR** (`C:\Program Files\WinRAR\WinRAR.exe`) và chỉ muốn double-click `.rar` / `.zip` là giải nén ngay mà không cần cài thêm `.NET`:
+
+- **Bật:** Tải và double-click [`extras/winrar_doubleclick_extract.reg`](extras/winrar_doubleclick_extract.reg) → **Yes** → **OK** (chạy lệnh `WinRAR.exe x -ad "%1"` riêng trong `HKCU`, không cần quyền Admin, tự tạo thư mục con theo tên file nén).
+- **Gỡ / về mặc định WinRAR:** Double-click [`extras/winrar_doubleclick_undo.reg`](extras/winrar_doubleclick_undo.reg) → **Yes** → **OK**.
+- Lưu ý: bản app **QuickExtract** vẫn thông minh hơn vì tự chống lồng thư mục (`Folder\Folder`), tự đổi tên `Tên (2)`, tự mở Explorer, hỗ trợ 14 định dạng (`.7z`, `.tar`, `.gz`, `.bz2`, `.xz`...) và chạy được với NanaZip/7-Zip.
 
 ---
 

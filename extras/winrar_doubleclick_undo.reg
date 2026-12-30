@@ -1,0 +1,6 @@
+Windows Registry Editor Version 5.00
+
+; Removes the HKCU per-user double-click extract override and restores default WinRAR behavior (HKLM).
+[-HKEY_CURRENT_USER\Software\Classes\WinRAR.ZIP\shell\open\command]
+
+[-HKEY_CURRENT_USER\Software\Classes\WinRAR\shell\open\command]

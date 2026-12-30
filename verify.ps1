@@ -17,7 +17,9 @@ $required = @(
     "LICENSE",
     "README.md",
     "SECURITY.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "extras\winrar_doubleclick_extract.reg",
+    "extras\winrar_doubleclick_undo.reg"
 )
 foreach ($f in $required) {
     if (-not (Test-Path (Join-Path $root $f))) {

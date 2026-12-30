@@ -1,4 +1,20 @@
+# Build & temp artifacts
 bin/
 obj/
+dist/
+*.zip
 *.user
 *.tmp
+*.log
+
+# Visual Studio / Editor
+.vs/
+.vscode/
+.idea/
+
+# OS files
+Thumbs.db
+Desktop.ini
+
+# Local knowledge graph cache
+graphify-out/

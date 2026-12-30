@@ -1,0 +1,9 @@
+.git/
+bin/
+obj/
+dist/
+graphify-out/
+.github/
+*.ico
+*.png
+*.zip
